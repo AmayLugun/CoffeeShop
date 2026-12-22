@@ -1,6 +1,9 @@
 # OSX
 #
 .DS_Store
+._*
+.Spotlight-V100
+.Trashes
 
 # Xcode
 #
@@ -73,3 +76,11 @@ yarn-error.log
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+
+# Environment files (for future API phase)
+.env
+.env.*
+!.env.example
+
+# Android release signing keys (alternative extension to .keystore)
+*.jks
