@@ -11,6 +11,10 @@
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
 		761780EF2CA45674006654EF /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EE2CA45674006654EF /* SceneDelegate.swift */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		A1B2C3D4E5F6000100000001 /* Sora-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000200000001 /* Sora-Regular.ttf */; };
+		A1B2C3D4E5F6000100000002 /* Sora-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000200000002 /* Sora-Medium.ttf */; };
+		A1B2C3D4E5F6000100000003 /* Sora-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000200000003 /* Sora-SemiBold.ttf */; };
+		A1B2C3D4E5F6000100000004 /* Sora-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000200000004 /* Sora-Bold.ttf */; };
 		94F7C9B714A718310DA6BE9C /* ReactHeaders in Frameworks */ = {isa = PBXBuildFile; productRef = 512EBECF5434FD7A6AF7C967 /* ReactHeaders */;};
 		17CA21E30A8FFCB9D0FC1E35 /* ReactNativeHeaders in Frameworks */ = {isa = PBXBuildFile; productRef = 920F69A9DF98D37C8308D020 /* ReactNativeHeaders */;};
 		69A7AB74931112BD2779B631 /* ReactNativeDependenciesHeaders in Frameworks */ = {isa = PBXBuildFile; productRef = 8332BE36B9C49BD2E49347C1 /* ReactNativeDependenciesHeaders */;};
@@ -27,6 +31,10 @@
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = CoffeeShop/AppDelegate.swift; sourceTree = "<group>"; };
 		761780EE2CA45674006654EF /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SceneDelegate.swift; path = CoffeeShop/SceneDelegate.swift; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = CoffeeShop/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000200000001 /* Sora-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Sora-Regular.ttf"; path = "../src/assets/fonts/Sora-Regular.ttf"; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F6000200000002 /* Sora-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Sora-Medium.ttf"; path = "../src/assets/fonts/Sora-Medium.ttf"; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F6000200000003 /* Sora-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Sora-SemiBold.ttf"; path = "../src/assets/fonts/Sora-SemiBold.ttf"; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F6000200000004 /* Sora-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Sora-Bold.ttf"; path = "../src/assets/fonts/Sora-Bold.ttf"; sourceTree = SOURCE_ROOT; };
 		074F3370C5D61C114F081477 /* ReactNativeSPM.xcconfig */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = text.xcconfig;
@@ -62,8 +70,20 @@
 				13B07FB61A68108700A75B9A /* Info.plist */,
 				81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */,
 				13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */,
+				A1B2C3D4E5F6000300000001 /* Fonts */,
 			);
 			name = CoffeeShop;
+			sourceTree = "<group>";
+		};
+		A1B2C3D4E5F6000300000001 /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F6000200000001 /* Sora-Regular.ttf */,
+				A1B2C3D4E5F6000200000002 /* Sora-Medium.ttf */,
+				A1B2C3D4E5F6000200000003 /* Sora-SemiBold.ttf */,
+				A1B2C3D4E5F6000200000004 /* Sora-Bold.ttf */,
+			);
+			name = Fonts;
 			sourceTree = "<group>";
 		};
 		2D16E6871FA4F8E400B85C8A /* Frameworks */ = {
@@ -176,6 +196,10 @@
 			files = (
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
+				A1B2C3D4E5F6000100000001 /* Sora-Regular.ttf in Resources */,
+				A1B2C3D4E5F6000100000002 /* Sora-Medium.ttf in Resources */,
+				A1B2C3D4E5F6000100000003 /* Sora-SemiBold.ttf in Resources */,
+				A1B2C3D4E5F6000100000004 /* Sora-Bold.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
