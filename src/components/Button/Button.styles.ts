@@ -4,7 +4,7 @@ import { radii, spacing, ThemeColors } from '../../theme';
 export function createButtonStyles(colors: ThemeColors) {
   return StyleSheet.create({
     base: {
-      minHeight: 54,
+      minHeight: 56,
       borderRadius: radii.lg,
       flexDirection: 'row',
       alignItems: 'center',
@@ -38,6 +38,9 @@ export function createButtonStyles(colors: ThemeColors) {
     },
     pressed: {
       opacity: 0.9,
+    },
+    wrapperFull: {
+      width: '100%',
     },
   });
 }

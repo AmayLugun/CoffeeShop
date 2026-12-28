@@ -51,7 +51,12 @@ export function Button({
     variant === 'primary' ? colors.onPrimary : colors.onSurface;
 
   return (
-    <Animated.View style={{ transform: [{ scale }] }}>
+    <Animated.View
+      style={[
+        variant !== 'icon' && styles.wrapperFull,
+        { transform: [{ scale }] },
+      ]}
+    >
       <Pressable
         testID={testID}
         accessibilityRole="button"
