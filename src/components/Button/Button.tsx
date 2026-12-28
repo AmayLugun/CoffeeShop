@@ -83,7 +83,7 @@ export function Button({
               <AppText variant="labelLg" color={labelColor}>
                 {label}
               </AppText>
-            ) : null}{' '}
+            ) : null}
             {rightIcon}
           </>
         )}
