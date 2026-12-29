@@ -22,6 +22,7 @@ export function createSocialAuthButtonsStyles(colors: ThemeColors) {
     },
     buttonItem: {
       flex: 1,
+      justifyContent: 'center',
     },
   });
 }

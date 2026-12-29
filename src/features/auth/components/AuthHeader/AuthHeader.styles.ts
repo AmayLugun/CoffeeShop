@@ -18,8 +18,8 @@ export function createAuthHeaderStyles(colors: ThemeColors) {
     topRow: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: spacing.sm,
       marginBottom: spacing.sm,
+      justifyContent: 'space-between',
     },
     backButton: {
       width: 40,

@@ -3,6 +3,7 @@ import { View } from 'react-native';
 import { AppText, Button } from '../../../../components';
 import { useTheme } from '../../../../theme';
 import { createSocialAuthButtonsStyles } from './SocialAuthButtons.styles';
+import { AppleIcon, GoogleIcon } from '../../../../assets/icons';
 
 export interface SocialAuthButtonsProps {
   dividerLabel: string;
@@ -33,6 +34,7 @@ export function SocialAuthButtons({
           <Button
             variant="secondary"
             label="Google"
+            leftIcon={<GoogleIcon size={20} />}
             onPress={onGooglePress}
             testID="social-google-btn"
           />
@@ -41,6 +43,7 @@ export function SocialAuthButtons({
           <Button
             variant="secondary"
             label="Apple"
+            leftIcon={<AppleIcon size={20} />}
             onPress={onApplePress}
             testID="social-apple-btn"
           />

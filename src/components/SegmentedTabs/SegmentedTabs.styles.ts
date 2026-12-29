@@ -4,11 +4,9 @@ import { radii, spacing, ThemeColors } from '../../theme';
 export function createSegementedTabStyles(colors: ThemeColors) {
   return StyleSheet.create({
     container: {
-      flexDirection: 'row',
       backgroundColor: colors.surfaceContainer,
-      borderRadius: radii.md,
+      borderRadius: radii.lg,
       padding: spacing.xs,
-      gap: spacing.xs,
     },
     track: {
       flexDirection: 'row',
@@ -19,13 +17,13 @@ export function createSegementedTabStyles(colors: ThemeColors) {
       top: 0,
       bottom: 0,
       left: 0,
-      borderRadius: radii.sm,
+      borderRadius: radii.md,
       backgroundColor: colors.primary,
     },
     tab: {
       flex: 1,
       minHeight: 42,
-      borderRadius: radii.sm,
+      borderRadius: radii.md,
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
