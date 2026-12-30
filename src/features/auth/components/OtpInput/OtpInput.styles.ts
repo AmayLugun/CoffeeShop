@@ -1,10 +1,13 @@
 import { StyleSheet } from 'react-native';
-import { fontFamilies, radii, spacing, ThemeColors } from '../../../../theme';
+import { radii, spacing, ThemeColors } from '../../../../theme';
 
 export function createOtpInputStyles(colors: ThemeColors) {
   return StyleSheet.create({
     wrapper: {
       gap: spacing.sm,
+    },
+    rowWrapper: {
+      position: 'relative',
     },
     row: {
       flexDirection: 'row',
@@ -37,13 +40,22 @@ export function createOtpInputStyles(colors: ThemeColors) {
       borderColor: colors.error,
       backgroundColor: colors.surface,
     },
-    input: {
-      width: '100%',
-      height: '100%',
-      textAlign: 'center',
-      fontFamily: fontFamilies.semiBold,
+    placeholderDot: {
+      width: 8,
+      height: 8,
+      borderRadius: radii.full,
+      backgroundColor: colors.outlineVariant,
+    },
+    hiddenInput: {
+      position: 'absolute',
+      top: 0,
+      left: 0,
+      right: 0,
+      bottom: 0,
+      opacity: 0.01,
+      color: 'transparent',
       fontSize: 24,
-      color: colors.onSurface,
+      zIndex: 1,
     },
   });
 }

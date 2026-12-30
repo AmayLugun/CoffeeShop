@@ -1,74 +1,41 @@
 import { ComponentRef, useEffect, useRef, useState } from 'react';
-import {
-  Animated,
-  TextInput,
-  TextInputKeyPressEvent,
-} from 'react-native';
+import { Animated, TextInput } from 'react-native';
 import { triggerShake } from '../../../../theme';
 
 export function useOtpInput(
   length: number,
-  value: string,
   onChange: (code: string) => void,
-  error?: string,
   shakeTrigger?: number,
 ) {
-  const inputRefs = useRef<Array<ComponentRef<typeof TextInput> | null>>([]);
+  const inputRef = useRef<ComponentRef<typeof TextInput> | null>(null);
   const shakeAnim = useRef(new Animated.Value(0)).current;
-  const [focusedIndex, setFocusedIndex] = useState<number | null>(null);
+  const prevShakeRef = useRef(shakeTrigger ?? 0);
+  const [isFocused, setIsFocused] = useState(false);
 
-  const digits = Array.from({ length }, (_, idx) => value[idx] ?? '');
-
+  // Shake only when shakeTrigger increments (e.g. invalid Verify press)
   useEffect(() => {
-    if (error || (shakeTrigger && shakeTrigger > 0)) {
+    const next = shakeTrigger ?? 0;
+    if (next > prevShakeRef.current) {
       triggerShake(shakeAnim);
     }
-  }, [error, shakeTrigger, shakeAnim]);
+    prevShakeRef.current = next;
+  }, [shakeTrigger, shakeAnim]);
 
-  const handleChangeText = (rawText: string, index: number) => {
-    const cleaned = rawText.replace(/[^0-9]/g, '');
-
-    // Multi-digit paste (e.g. "4829" or "48-29")
-    if (cleaned.length > 1) {
-      const startIndex = cleaned.length >= length ? 0 : index;
-      const nextDigits = [...digits];
-
-      for (let i = 0; i < cleaned.length && startIndex + i < length; i++) {
-        nextDigits[startIndex + i] = cleaned[i];
-      }
-
-      onChange(nextDigits.join(''));
-      const lastIndex = Math.min(startIndex + cleaned.length - 1, length - 1);
-      inputRefs.current[lastIndex]?.focus();
-      return;
-    }
-
-    // Single digit typed or cleared
-    const nextDigits = [...digits];
-    nextDigits[index] = cleaned;
-    onChange(nextDigits.join(''));
-
-    if (cleaned && index < length - 1) {
-      inputRefs.current[index + 1]?.focus();
-    }
+  const handleChangeText = (rawText: string) => {
+    const cleaned = rawText.replace(/[^0-9]/g, '').slice(0, length);
+    onChange(cleaned);
   };
 
-  const handleKeyPress = (event: TextInputKeyPressEvent, index: number) => {
-    if (event.nativeEvent.key === 'Backspace' && !digits[index] && index > 0) {
-      const nextDigits = [...digits];
-      nextDigits[index - 1] = '';
-      onChange(nextDigits.join(''));
-      inputRefs.current[index - 1]?.focus();
-    }
+  const focusInput = () => {
+    inputRef.current?.focus();
   };
 
   return {
-    digits,
-    inputRefs,
+    inputRef,
     shakeAnim,
-    focusedIndex,
-    setFocusedIndex,
+    isFocused,
+    setIsFocused,
     handleChangeText,
-    handleKeyPress,
+    focusInput,
   };
 }

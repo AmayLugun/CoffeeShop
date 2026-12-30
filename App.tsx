@@ -19,11 +19,21 @@ import { useState } from 'react';
 import { SignInScreen } from './src/features/auth/screens/SignIn/SignInScreen';
 import { AuthProvider } from './src/context/AuthContext';
 import { SignUpScreen } from './src/features/auth/screens/SignUp/SignUpScreen';
+import { OtpVerificationScreen } from './src/features/auth/screens/OtpVerificaiton/OtpVerificaitonScreen';
 
 function AppContent() {
-  const [screen, setScreen] = useState<'onboarding' | 'sign-in' | 'sign-up'>(
-    'onboarding',
-  );
+  const [screen, setScreen] = useState<
+    | 'onboarding'
+    | 'sign-in'
+    | 'sign-up'
+    | 'otp'
+    | 'forgot-password'
+    | 'new-password'
+  >('onboarding');
+  const [otpData, setOtpData] = useState<{
+    maskedPhone: string;
+    fullPhone: string;
+  } | null>(null);
   const handleGetStarted = () => {};
   const handleSignIn = () => {};
 
@@ -33,10 +43,13 @@ function AppContent() {
         onBack={() => setScreen('onboarding')}
         onForgotPassword={() => Alert.alert('Next', 'Forgot Password screen')}
         onSignUp={() => setScreen('sign-up')}
-        onOpenPhoneSignIn={() => Alert.alert('Next', 'Phone Sign In screen')}
-        onOtpRequested={maskedPhone =>
-          Alert.alert('Otp Sent', `Code sent to ${maskedPhone}`)
-        }
+        onOtpRequested={({ countryCode, phoneNumber, maskedPhone }) => {
+          setOtpData({
+            maskedPhone,
+            fullPhone: `${countryCode.dialCode}${phoneNumber}`,
+          });
+          setScreen('otp');
+        }}
       />
     );
   }
@@ -44,8 +57,19 @@ function AppContent() {
   if (screen === 'sign-up') {
     return (
       <SignUpScreen
-        onBack={() => setScreen('onboarding')}
+        onBack={() => setScreen('sign-in')}
         onSignIn={() => setScreen('sign-in')}
+      />
+    );
+  }
+
+  if (screen === 'otp' && otpData) {
+    return (
+      <OtpVerificationScreen
+        maskedPhone={otpData.maskedPhone}
+        fullPhone={otpData.fullPhone}
+        onBack={() => setScreen('sign-in')}
+        onChangePhone={() => setScreen('sign-in')}
       />
     );
   }

@@ -20,7 +20,6 @@ export interface SignInScreenProps {
   onBack: () => void;
   onForgotPassword: () => void;
   onSignUp: () => void;
-  onOpenPhoneSignIn: () => void;
   onOtpRequested: (payload: {
     countryCode: CountryCode;
     phoneNumber: string;
@@ -44,7 +43,6 @@ export function SignInScreen({
   onBack,
   onForgotPassword,
   onSignUp,
-  onOpenPhoneSignIn,
   onOtpRequested,
 }: SignInScreenProps) {
   const { colors } = useTheme();
@@ -145,15 +143,6 @@ export function SignInScreen({
               onPress={form.handlePhoneContinue}
               testID="signin-send-otp"
             />
-            <Pressable
-              onPress={onOpenPhoneSignIn}
-              hitSlop={8}
-              style={styles.smsLink}
-            >
-              <AppText variant="labelSm" color="primary">
-                Use dedicated SMS sign-in
-              </AppText>
-            </Pressable>
           </>
         )}
       </View>

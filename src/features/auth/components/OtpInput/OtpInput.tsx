@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { Animated, TextInput, View } from 'react-native';
+import { Animated, Pressable, TextInput, View } from 'react-native';
 import { AppText } from '../../../../components';
 import { useTheme } from '../../../../theme';
 import { createOtpInputStyles } from './OtpInput.styles';
@@ -25,57 +25,68 @@ export function OtpInput({
   const { colors } = useTheme();
   const styles = useMemo(() => createOtpInputStyles(colors), [colors]);
   const {
-    digits,
-    inputRefs,
+    inputRef,
     shakeAnim,
-    focusedIndex,
-    setFocusedIndex,
+    isFocused,
+    setIsFocused,
     handleChangeText,
-    handleKeyPress,
-  } = useOtpInput(length, value, onChange, error, shakeTrigger);
+    focusInput,
+  } = useOtpInput(length, onChange, shakeTrigger);
+
+  const activeIndex = Math.min(value.length, length - 1);
 
   return (
     <View style={styles.wrapper}>
       <Animated.View
-        style={[styles.row, { transform: [{ translateX: shakeAnim }] }]}
-        accessibilityLabel={`${length}-digit verification code`}
+        style={[styles.rowWrapper, { transform: [{ translateX: shakeAnim }] }]}
       >
-        {digits.map((digit, index) => {
-          const isFocused = focusedIndex === index;
-          const isFilled = Boolean(digit);
+        <Pressable
+          onPress={focusInput}
+          accessibilityLabel={`${length}-digit verification code`}
+          style={styles.row}
+        >
+          {Array.from({ length }, (_, index) => {
+            const digit = value[index] ?? '';
+            const isFilled = Boolean(digit);
+            const isActive = isFocused && index === activeIndex;
 
-          return (
-            <View
-              key={index}
-              style={[
-                styles.box,
-                isFilled && styles.boxFilled,
-                isFocused && styles.boxFocused,
-                Boolean(error) && styles.boxError,
-              ]}
-            >
-              <TextInput
-                ref={ref => {
-                  inputRefs.current[index] = ref;
-                }}
-                testID={testID ? `${testID}-${index}` : undefined}
-                value={digit}
-                onChangeText={text => handleChangeText(text, index)}
-                onKeyPress={event => handleKeyPress(event, index)}
-                onFocus={() => setFocusedIndex(index)}
-                onBlur={() => setFocusedIndex(null)}
-                keyboardType="number-pad"
-                textContentType="oneTimeCode"
-                autoComplete="sms-otp"
-                placeholder="•"
-                placeholderTextColor={colors.onSurfaceVariant}
-                maxLength={length}
-                accessibilityLabel={`Digit ${index + 1}`}
-                style={styles.input}
-              />
-            </View>
-          );
-        })}
+            return (
+              <View
+                key={index}
+                style={[
+                  styles.box,
+                  isFilled && styles.boxFilled,
+                  isActive && styles.boxFocused,
+                  Boolean(error) && styles.boxError,
+                ]}
+              >
+                {digit ? (
+                  <AppText variant="headlineMd" color="onSurface">
+                    {digit}
+                  </AppText>
+                ) : (
+                  <View style={styles.placeholderDot} />
+                )}
+              </View>
+            );
+          })}
+        </Pressable>
+
+        <TextInput
+          ref={inputRef}
+          testID={testID}
+          value={value}
+          onChangeText={handleChangeText}
+          onFocus={() => setIsFocused(true)}
+          onBlur={() => setIsFocused(false)}
+          keyboardType="number-pad"
+          autoComplete="sms-otp"
+          textContentType="oneTimeCode"
+          maxLength={length}
+          caretHidden
+          style={styles.hiddenInput}
+          accessibilityLabel={`${length}-digit verification code input`}
+        />
       </Animated.View>
 
       {Boolean(error) && (
