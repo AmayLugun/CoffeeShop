@@ -5,13 +5,7 @@
  * @format
  */
 
-import {
-  Alert,
-  StatusBar,
-  StyleSheet,
-  useColorScheme,
-  View,
-} from 'react-native';
+import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { OnboardingScreen } from './src/features/auth/screens/Onboarding/OnboardingScreen';
 import { ThemeProvider } from './src/theme';
@@ -20,6 +14,8 @@ import { SignInScreen } from './src/features/auth/screens/SignIn/SignInScreen';
 import { AuthProvider } from './src/context/AuthContext';
 import { SignUpScreen } from './src/features/auth/screens/SignUp/SignUpScreen';
 import { OtpVerificationScreen } from './src/features/auth/screens/OtpVerificaiton/OtpVerificaitonScreen';
+import { ForgotPasswordScreen } from './src/features/auth/screens/ForgotPassword/ForgotPasswordScreen';
+import { ResetPasswordScreen } from './src/features/auth/screens/ResetPassword/ResetPasswordScreen';
 
 function AppContent() {
   const [screen, setScreen] = useState<
@@ -34,19 +30,23 @@ function AppContent() {
     maskedPhone: string;
     fullPhone: string;
   } | null>(null);
-  const handleGetStarted = () => {};
-  const handleSignIn = () => {};
 
-  if (screen == 'sign-in') {
+  const [resetSuccess, setResetSuccess] = useState(false);
+
+  if (screen === 'sign-in') {
     return (
       <SignInScreen
+        resetSuccess={resetSuccess}
         onBack={() => setScreen('onboarding')}
-        onForgotPassword={() => Alert.alert('Next', 'Forgot Password screen')}
+        onForgotPassword={() => {
+          setResetSuccess(false);
+          setScreen('forgot-password');
+        }}
         onSignUp={() => setScreen('sign-up')}
         onOtpRequested={({ countryCode, phoneNumber, maskedPhone }) => {
           setOtpData({
             maskedPhone,
-            fullPhone: `${countryCode.dialCode}${phoneNumber}`,
+            fullPhone: `${countryCode.dialCode} ${phoneNumber}`,
           });
           setScreen('otp');
         }}
@@ -74,6 +74,27 @@ function AppContent() {
     );
   }
 
+  if (screen === 'forgot-password') {
+    return (
+      <ForgotPasswordScreen
+        onBack={() => setScreen('sign-in')}
+        onSignIn={() => setScreen('sign-in')}
+        onContinueToReset={() => setScreen('new-password')}
+      />
+    );
+  }
+  if (screen === 'new-password') {
+    return (
+      <ResetPasswordScreen
+        onBack={() => setScreen('forgot-password')}
+        onBackToSignIn={() => setScreen('sign-in')}
+        onResetComplete={() => {
+          setResetSuccess(true);
+          setScreen('sign-in');
+        }}
+      />
+    );
+  }
   return (
     <View style={styles.container}>
       <OnboardingScreen
