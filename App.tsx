@@ -18,6 +18,7 @@ import { ThemeProvider } from './src/theme';
 import { useState } from 'react';
 import { SignInScreen } from './src/features/auth/screens/SignIn/SignInScreen';
 import { AuthProvider } from './src/context/AuthContext';
+import { SignUpScreen } from './src/features/auth/screens/SignUp/SignUpScreen';
 
 function AppContent() {
   const [screen, setScreen] = useState<'onboarding' | 'sign-in' | 'sign-up'>(
@@ -31,11 +32,20 @@ function AppContent() {
       <SignInScreen
         onBack={() => setScreen('onboarding')}
         onForgotPassword={() => Alert.alert('Next', 'Forgot Password screen')}
-        onSignUp={() => Alert.alert('Next', 'Sign Up Screen')}
+        onSignUp={() => setScreen('sign-up')}
         onOpenPhoneSignIn={() => Alert.alert('Next', 'Phone Sign In screen')}
         onOtpRequested={maskedPhone =>
           Alert.alert('Otp Sent', `Code sent to ${maskedPhone}`)
         }
+      />
+    );
+  }
+
+  if (screen === 'sign-up') {
+    return (
+      <SignUpScreen
+        onBack={() => setScreen('onboarding')}
+        onSignIn={() => setScreen('sign-in')}
       />
     );
   }
