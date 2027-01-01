@@ -112,6 +112,7 @@ export function SignInScreen({
 
             <Button
               label="Sign In"
+              loading={form.isSubmitting}
               onPress={form.handleEmailSignIn}
               testID="signin-submit"
             />

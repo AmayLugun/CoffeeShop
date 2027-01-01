@@ -38,6 +38,9 @@ export const lightColors = {
   outlineVariant: '#D8C2B7',
   headerSurface: '#313131',
   onHeaderSurface: '#FFFFFF',
+  overlay: 'rgba(5, 5, 5, 0.55)',
+  onOverlay: '#FFFFFF',
+  backdrop: 'rgba(0, 0, 0, 0.45)',
 } as const;
 
 export type ThemeColors = {
@@ -74,6 +77,9 @@ export const darkColors: ThemeColors = {
   outlineVariant: '#53443B',
   headerSurface: '#130D0A',
   onHeaderSurface: '#EEE0D9',
+  overlay: 'rgba(5, 5, 5, 0.65)',
+  onOverlay: '#FFFFFF',
+  backdrop: 'rgba(0, 0, 0, 0.6)',
 };
 
 export type ColorScheme = 'light' | 'dark';
