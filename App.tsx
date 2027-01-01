@@ -5,19 +5,57 @@
  * @format
  */
 
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
+import {
+  Animated,
+  StatusBar,
+  StyleSheet,
+  useColorScheme,
+  View,
+} from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { OnboardingScreen } from './src/features/auth/screens/Onboarding/OnboardingScreen';
-import { ThemeProvider } from './src/theme';
-import { useState } from 'react';
+import { motion, ThemeProvider } from './src/theme';
+import { useEffect, useRef, useState } from 'react';
 import { SignInScreen } from './src/features/auth/screens/SignIn/SignInScreen';
-import { AuthProvider } from './src/context/AuthContext';
+import { AuthProvider, useAuth } from './src/context/AuthContext';
 import { SignUpScreen } from './src/features/auth/screens/SignUp/SignUpScreen';
 import { OtpVerificationScreen } from './src/features/auth/screens/OtpVerificaiton/OtpVerificaitonScreen';
 import { ForgotPasswordScreen } from './src/features/auth/screens/ForgotPassword/ForgotPasswordScreen';
 import { ResetPasswordScreen } from './src/features/auth/screens/ResetPassword/ResetPasswordScreen';
+import { HomeScreen } from './src/features/customer/screens/Home/HomeScreen';
+
+function FadeInView({ children }: { children: React.ReactNode }) {
+  const opacity = useRef(new Animated.Value(0)).current;
+  const translateY = useRef(new Animated.Value(20)).current;
+
+  useEffect(() => {
+    Animated.parallel([
+      Animated.timing(opacity, {
+        toValue: 1,
+        duration: motion.surfaceEnterMs,
+        easing: motion.surfaceEasing,
+        useNativeDriver: true,
+      }),
+      Animated.timing(translateY, {
+        toValue: 0,
+        duration: motion.surfaceEnterMs,
+        easing: motion.surfaceEasing,
+        useNativeDriver: true,
+      }),
+    ]).start();
+  }, [opacity, translateY]);
+
+  return (
+    <Animated.View
+      style={[styles.container, { opacity, transform: [{ translateY }] }]}
+    >
+      {children}
+    </Animated.View>
+  );
+}
 
 function AppContent() {
+  const { user, signOut } = useAuth();
   const [screen, setScreen] = useState<
     | 'onboarding'
     | 'sign-in'
@@ -32,6 +70,19 @@ function AppContent() {
   } | null>(null);
 
   const [resetSuccess, setResetSuccess] = useState(false);
+
+  if (user) {
+    return (
+      <FadeInView>
+        <HomeScreen
+          onAvatarPress={() => {
+            setScreen('sign-in');
+            signOut();
+          }}
+        />
+      </FadeInView>
+    );
+  }
 
   if (screen === 'sign-in') {
     return (

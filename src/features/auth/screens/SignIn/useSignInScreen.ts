@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Alert } from 'react-native';
 import { DEFAULT_COUNTRIES } from '../../../../components';
 import { useAuth } from '../../../../context/AuthContext';
@@ -31,14 +31,27 @@ export function useSignInScreen({ onOtpRequested }: UseSignInScreenParams) {
   const [passwordError, setPasswordError] = useState<string | undefined>();
   const [phoneError, setPhoneError] = useState<string | undefined>();
 
+  const [isSubmitting, setSubmitting] = useState(false);
+  const submitTimeRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
   const handleTabChange = (nextTab: AuthTab) => {
     setActiveTab(nextTab);
     setEmailError(undefined);
     setPasswordError(undefined);
     setPhoneError(undefined);
   };
+  useEffect(() => {
+    return () => {
+      if (submitTimeRef.current) {
+        clearTimeout(submitTimeRef.current);
+      }
+    };
+  }, []);
 
   const handleEmailSignIn = () => {
+    if (isSubmitting) {
+      return;
+    }
     const emailResult = validateEmail(email);
     const passwordResult = validateSignInPassword(password);
 
@@ -48,8 +61,10 @@ export function useSignInScreen({ onOtpRequested }: UseSignInScreenParams) {
     if (!emailResult.valid || !passwordResult.valid) {
       return;
     }
-
-    signInWithEmail(email);
+    setSubmitting(true);
+    submitTimeRef.current = setTimeout(() => {
+      signInWithEmail(email);
+    }, 600);
   };
 
   const handlePhoneContinue = () => {
@@ -106,5 +121,6 @@ export function useSignInScreen({ onOtpRequested }: UseSignInScreenParams) {
     handleEmailSignIn,
     handlePhoneContinue,
     handleSocialPress,
+    isSubmitting,
   };
 }
