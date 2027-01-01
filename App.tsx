@@ -22,7 +22,8 @@ import { SignUpScreen } from './src/features/auth/screens/SignUp/SignUpScreen';
 import { OtpVerificationScreen } from './src/features/auth/screens/OtpVerificaiton/OtpVerificaitonScreen';
 import { ForgotPasswordScreen } from './src/features/auth/screens/ForgotPassword/ForgotPasswordScreen';
 import { ResetPasswordScreen } from './src/features/auth/screens/ResetPassword/ResetPasswordScreen';
-import { HomeScreen } from './src/features/customer/screens/Home/HomeScreen';
+import { NavigationContainer } from '@react-navigation/native';
+import { CustomerTabs } from './src/navigation/CustomerTabs';
 
 function FadeInView({ children }: { children: React.ReactNode }) {
   const opacity = useRef(new Animated.Value(0)).current;
@@ -74,12 +75,14 @@ function AppContent() {
   if (user) {
     return (
       <FadeInView>
-        <HomeScreen
-          onAvatarPress={() => {
-            setScreen('sign-in');
-            signOut();
-          }}
-        />
+        <NavigationContainer>
+          <CustomerTabs
+            onSignOut={() => {
+              setScreen('sign-in');
+              signOut();
+            }}
+          />
+        </NavigationContainer>
       </FadeInView>
     );
   }

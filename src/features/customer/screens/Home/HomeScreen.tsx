@@ -171,27 +171,37 @@ export function HomeScreen({
     <View style={styles.screenRoot}>
       <StatusBar barStyle="light-content" />
 
-      <FlatList
-        data={isLoading ? [] : filteredCoffees}
-        keyExtractor={item => item.id}
+      <FlatList<CoffeeItem | null>
+        data={
+          isLoading
+            ? []
+            : filteredCoffees.length % 2 === 1
+            ? [...filteredCoffees, null]
+            : filteredCoffees
+        }
+        keyExtractor={(item, index) => (item ? item.id : `spacer-${index}`)}
         numColumns={2}
         ListHeaderComponent={listHeader}
         columnWrapperStyle={styles.gridRow}
         contentContainerStyle={styles.listContent}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
-        renderItem={({ item }) => (
-          <ProductCard
-            name={item.name}
-            subtitle={item.subtitle}
-            price={item.price}
-            rating={item.rating}
-            image={item.image}
-            onPress={() => handleCoffeePress(item)}
-            onAddPress={() => handleAddPress(item)}
-            testID={`home-card-${item.id}`}
-          />
-        )}
+        renderItem={({ item }) =>
+          item ? (
+            <ProductCard
+              name={item.name}
+              subtitle={item.subtitle}
+              price={item.price}
+              rating={item.rating}
+              image={item.image}
+              onPress={() => handleCoffeePress(item)}
+              onAddPress={() => handleAddPress(item)}
+              testID={`home-card-${item.id}`}
+            />
+          ) : (
+            <View style={styles.cardSpacer} />
+          )
+        }
         ListEmptyComponent={
           isLoading ? (
             <View>

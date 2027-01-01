@@ -64,6 +64,9 @@ export function createHomeStyles(colors: ThemeColors) {
         color: colors.onOverlay,
         maxWidth: 210,
       },
+      cardSpacer: {
+        flex: 1,
+      },
     }),
   };
 }
